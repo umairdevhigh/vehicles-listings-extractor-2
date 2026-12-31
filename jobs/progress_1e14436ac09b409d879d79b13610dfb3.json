@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 17,
-  "done": 17,
-  "sold": 0,
+  "processed": 20,
+  "done": 19,
+  "sold": 1,
   "failed": 0,
-  "pending": 46,
+  "pending": 43,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -23,14 +23,15 @@
     "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
     "https://www.japan-partner.com/Auto/36737/Toyota/Supra/car-for-sale.html",
     "https://www.japan-partner.com/Auto/33334/Nissan/SKYLINE/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/35401/Iseki/Tractor/car-for-sale.html"
+    "https://www.japan-partner.com/Auto/35401/Iseki/Tractor/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/35234/Iseki/Tractor/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html"
   ],
-  "sold_urls": [],
+  "sold_urls": [
+    "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html"
+  ],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.japan-partner.com/Auto/35234/Iseki/Tractor/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41744/Toyota/RACTIS/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41730/Toyota/PROBOX/car-for-sale.html",
     "https://www.japan-partner.com/Auto/23780/SAKAI/TS-30/car-for-sale.html",
@@ -76,5 +77,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:36:46Z"
+  "updated_at": "2026-12-31T13:37:07Z"
 }
