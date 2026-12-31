@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 53,
-  "done": 44,
+  "processed": 54,
+  "done": 45,
   "sold": 3,
   "failed": 6,
-  "pending": 10,
+  "pending": 9,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -50,7 +50,8 @@
     "https://www.beforward.jp/komatsu/komatsu-others/cd465772/id/15420956/",
     "https://www.kaidee.com/en/listing/57523",
     "https://www.kaidee.com/en/listing/210996",
-    "https://www.kaidee.com/en/listing/1006540"
+    "https://www.kaidee.com/en/listing/1006540",
+    "https://www.kaidee.com/en/listing/83670574"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -66,7 +67,6 @@
     "https://www.beforward.jp/hino/liesse-ii/cf928078/id/17810744/"
   ],
   "pending_urls": [
-    "https://www.kaidee.com/en/listing/83670574",
     "https://www.kaidee.com/en/listing/83710722",
     "https://www.kaidee.com/en/listing/83846200",
     "https://www.kaidee.com/en/listing/83846253",
@@ -78,5 +78,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:49:00Z"
+  "updated_at": "2026-12-31T13:49:26Z"
 }
