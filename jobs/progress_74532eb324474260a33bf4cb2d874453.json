@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 15,
-  "done": 14,
+  "processed": 16,
+  "done": 15,
   "sold": 0,
   "failed": 1,
-  "pending": 61,
+  "pending": 60,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -20,14 +20,14 @@
     "https://www.jaftim.com/used-toyota/coaster/21022",
     "https://www.jaftim.com/used-man/tgx-26-500/35244",
     "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html",
-    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html"
+    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html",
+    "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11"
   ],
   "sold_urls": [],
   "failed_urls": [
     "https://www.one2car.com/en/for-sale/isuzu-d-max-s-space-cab-bangkok-metropolitan-on-nut/19636587?auc=true"
   ],
   "pending_urls": [
-    "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11",
     "https://en.guazi.com/products/formula-leopard-titanium-7-0-mv89a73ff5.html?business=11",
     "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
     "https://www.japan-partner.com/Auto/36737/Toyota/Supra/car-for-sale.html",
@@ -90,5 +90,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T09:43:16Z"
+  "updated_at": "2026-12-31T09:44:09Z"
 }
