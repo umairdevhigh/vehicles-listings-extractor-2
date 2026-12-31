@@ -1,25 +1,25 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 6,
-  "done": 6,
+  "processed": 9,
+  "done": 9,
   "sold": 0,
   "failed": 0,
-  "pending": 57,
+  "pending": 54,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
     "https://www.jaftim.com/used-toyota/fortuner/14531",
     "https://www.jaftim.com/used-scania/r440/36481",
     "https://www.jaftim.com/used-land-rover/discovery-4/36517",
-    "https://www.jaftim.com/used-hyundai/santa-fe/31563"
+    "https://www.jaftim.com/used-hyundai/santa-fe/31563",
+    "https://www.jaftim.com/used-toyota/coaster/29765",
+    "https://www.jaftim.com/used-toyota/coaster/21022",
+    "https://www.jaftim.com/used-man/tgx-26-500/35244"
   ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.jaftim.com/used-toyota/coaster/29765",
-    "https://www.jaftim.com/used-toyota/coaster/21022",
-    "https://www.jaftim.com/used-man/tgx-26-500/35244",
     "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html",
     "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html",
     "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11",
@@ -76,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:32:35Z"
+  "updated_at": "2026-12-31T13:32:58Z"
 }
