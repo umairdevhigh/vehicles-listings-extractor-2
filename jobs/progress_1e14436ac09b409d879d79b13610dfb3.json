@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 13,
-  "done": 13,
+  "processed": 17,
+  "done": 17,
   "sold": 0,
   "failed": 0,
-  "pending": 50,
+  "pending": 46,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -19,15 +19,15 @@
     "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html",
     "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html",
     "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11",
-    "https://en.guazi.com/products/formula-leopard-titanium-7-0-mv89a73ff5.html?business=11"
+    "https://en.guazi.com/products/formula-leopard-titanium-7-0-mv89a73ff5.html?business=11",
+    "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/36737/Toyota/Supra/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/33334/Nissan/SKYLINE/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/35401/Iseki/Tractor/car-for-sale.html"
   ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/36737/Toyota/Supra/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/33334/Nissan/SKYLINE/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/35401/Iseki/Tractor/car-for-sale.html",
     "https://www.japan-partner.com/Auto/35234/Iseki/Tractor/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -76,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:36:17Z"
+  "updated_at": "2026-12-31T13:36:46Z"
 }
