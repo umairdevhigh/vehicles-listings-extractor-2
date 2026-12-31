@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 62,
-  "done": 52,
+  "processed": 63,
+  "done": 53,
   "sold": 3,
   "failed": 7,
-  "pending": 14,
+  "pending": 13,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -58,7 +58,8 @@
     "https://www.kaidee.com/listing/83818505",
     "https://www.kaidee.com/listing/83818507",
     "https://www.kaidee.com/listing/83818508",
-    "https://www.kaidee.com/listing/83818514"
+    "https://www.kaidee.com/listing/83818514",
+    "https://www.kaidee.com/listing/83818515"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -75,7 +76,6 @@
     "https://www.beforward.jp/toyota/coaster/cf893398/id/17752751/"
   ],
   "pending_urls": [
-    "https://www.kaidee.com/listing/83818515",
     "https://www.kaidee.com/listing/83818517",
     "https://www.kaidee.com/listing/83818520",
     "https://www.kaidee.com/listing/83818521",
@@ -91,5 +91,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T10:02:55Z"
+  "updated_at": "2026-12-31T10:03:22Z"
 }
