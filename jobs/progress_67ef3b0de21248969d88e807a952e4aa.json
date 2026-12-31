@@ -1,11 +1,11 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 45,
-  "done": 27,
+  "processed": 46,
+  "done": 28,
   "sold": 3,
   "failed": 15,
-  "pending": 18,
+  "pending": 17,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -33,7 +33,8 @@
     "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
     "https://www.beforward.jp/volvo/volvo-others/cf899019/id/17750257/",
     "https://www.beforward.jp/honda/step-wgn/bu212581/id/8548975/",
-    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/"
+    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/",
+    "https://www.beforward.jp/bomag/bw-100adm-5/cg072232/id/17900463/"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -58,7 +59,6 @@
     "https://www.beforward.jp/nissan/leaf/cf903669/id/17762493/"
   ],
   "pending_urls": [
-    "https://www.beforward.jp/bomag/bw-100adm-5/cg072232/id/17900463/",
     "https://www.beforward.jp/komatsu/komatsu-others/cd465772/id/15420956/",
     "https://www.beforward.jp/mitsubishi/rosa/cf940701/id/17812818/",
     "https://www.beforward.jp/toyota/coaster/cf893398/id/17752751/",
@@ -78,5 +78,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:02:32Z"
+  "updated_at": "2026-12-31T13:02:57Z"
 }
