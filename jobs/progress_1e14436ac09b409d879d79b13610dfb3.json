@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 20,
-  "done": 19,
-  "sold": 1,
+  "processed": 24,
+  "done": 21,
+  "sold": 3,
   "failed": 0,
-  "pending": 43,
+  "pending": 39,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -25,17 +25,17 @@
     "https://www.japan-partner.com/Auto/33334/Nissan/SKYLINE/car-for-sale.html",
     "https://www.japan-partner.com/Auto/35401/Iseki/Tractor/car-for-sale.html",
     "https://www.japan-partner.com/Auto/35234/Iseki/Tractor/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html"
+    "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/23780/SAKAI/TS-30/car-for-sale.html",
+    "https://www.beforward.jp/toyota/vellfire/cg030412/id/17858644/"
   ],
   "sold_urls": [
-    "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html"
+    "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/41744/Toyota/RACTIS/car-for-sale.html",
+    "https://www.japan-partner.com/Auto/41730/Toyota/PROBOX/car-for-sale.html"
   ],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.japan-partner.com/Auto/41744/Toyota/RACTIS/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/41730/Toyota/PROBOX/car-for-sale.html",
-    "https://www.japan-partner.com/Auto/23780/SAKAI/TS-30/car-for-sale.html",
-    "https://www.beforward.jp/toyota/vellfire/cg030412/id/17858644/",
     "https://www.beforward.jp/mercedes-benz/c-class/cf567642/id/17416978/",
     "https://www.beforward.jp/jcb/jcb-others/cf899013/id/17750251/",
     "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
@@ -77,5 +77,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:37:07Z"
+  "updated_at": "2026-12-31T13:37:51Z"
 }
