@@ -1,11 +1,11 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 19,
-  "done": 10,
+  "processed": 20,
+  "done": 11,
   "sold": 0,
   "failed": 9,
-  "pending": 44,
+  "pending": 43,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -16,7 +16,8 @@
     "https://www.jaftim.com/used-toyota/coaster/29765",
     "https://www.jaftim.com/used-toyota/coaster/21022",
     "https://www.jaftim.com/used-man/tgx-26-500/35244",
-    "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html"
+    "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html",
+    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html"
   ],
   "sold_urls": [],
   "failed_urls": [
@@ -31,7 +32,6 @@
     "https://www.one2car.com/for-sale/toyota-hilux-revo-prerunner-mid-smart-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%B2%E0%B8%A0%E0%B8%B4%E0%B9%80%E0%B8%A9%E0%B8%81/19753365?auc=true"
   ],
   "pending_urls": [
-    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html",
     "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11",
     "https://en.guazi.com/products/formula-leopard-titanium-7-0-mv89a73ff5.html?business=11",
     "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
@@ -77,5 +77,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T12:52:02Z"
+  "updated_at": "2026-12-31T12:52:51Z"
 }
