@@ -71,7 +71,7 @@ header[data-testid="stHeader"] { display: none; }
 
 .um-header {
   display: flex; align-items: center; gap: 18px;
-  padding: 18px 24px; margin-bottom: 1.4rem;
+  padding: 22px 26px; margin-bottom: 1.4rem;
   background: var(--um-primary);
   border-radius: 16px;
   border-left: 6px solid var(--um-gold);
