@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 42,
-  "done": 37,
+  "processed": 43,
+  "done": 38,
   "sold": 3,
   "failed": 2,
-  "pending": 34,
+  "pending": 33,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -43,7 +43,8 @@
     "https://www.sbtjapan.com/used-cars/toyota/excavator/DTQ2622",
     "https://www.sbtjapan.com/used-cars/kubota/excavator/DBW6424",
     "https://www.sbtjapan.com/used-cars/bobcat/excavator/DBW6397",
-    "https://www.sbtjapan.com/used-cars/toyota/dyna/AZ4625"
+    "https://www.sbtjapan.com/used-cars/toyota/dyna/AZ4625",
+    "https://www.sbtjapan.com/used-cars/hino/dutro/AZ4268"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -55,7 +56,6 @@
     "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/"
   ],
   "pending_urls": [
-    "https://www.sbtjapan.com/used-cars/hino/dutro/AZ4268",
     "https://www.sbtjapan.com/used-cars/hino/dutro/AZ4269",
     "https://www.beforward.jp/toyota/camroad/ce741656/id/16627695/",
     "https://www.beforward.jp/toyota/harrier-hybrid/cf960715/id/17816673/",
@@ -91,5 +91,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T09:53:15Z"
+  "updated_at": "2026-12-31T09:53:30Z"
 }
