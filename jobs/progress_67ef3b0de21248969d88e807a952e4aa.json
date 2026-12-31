@@ -1,20 +1,20 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 3,
+  "processed": 4,
   "done": 0,
   "sold": 0,
-  "failed": 3,
-  "pending": 60,
+  "failed": 4,
+  "pending": 59,
   "done_urls": [],
   "sold_urls": [],
   "failed_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/isuzu-d-max-s-space-cab-bangkok-metropolitan-on-nut/19636587?auc=true",
-    "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true"
+    "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
+    "https://www.one2car.com/en/for-sale/mercedes-benz-glc300-e-4matic-amg-dynamic-bangkok-metropolitan-kanchanaphisek/19649465"
   ],
   "pending_urls": [
-    "https://www.one2car.com/en/for-sale/mercedes-benz-glc300-e-4matic-amg-dynamic-bangkok-metropolitan-kanchanaphisek/19649465",
     "https://www.one2car.com/en/for-sale/haval-jolion-ultra-eastern-region-mueang-chonburi/19749548?auc=true",
     "https://www.one2car.com/en/for-sale/toyota-hilux-revo-e-plus-prerunner-smart-cab-eastern-region-mueang-chonburi/19636426?auc=true",
     "https://www.one2car.com/en/for-sale/honda-civic-turbo-eastern-region-mueang-chonburi/19636453?auc=true",
@@ -76,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T12:41:35Z"
+  "updated_at": "2026-12-31T12:42:54Z"
 }
