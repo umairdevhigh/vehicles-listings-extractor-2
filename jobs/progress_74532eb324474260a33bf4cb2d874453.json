@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 57,
-  "done": 47,
+  "processed": 58,
+  "done": 48,
   "sold": 3,
   "failed": 7,
-  "pending": 19,
+  "pending": 18,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -53,7 +53,8 @@
     "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/",
     "https://www.beforward.jp/bomag/bw-100adm-5/cg072232/id/17900463/",
     "https://www.beforward.jp/hino/liesse-ii/cf928078/id/17810744/",
-    "https://www.kaidee.com/listing/83818501"
+    "https://www.kaidee.com/listing/83818501",
+    "https://www.kaidee.com/listing/83818503"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -70,7 +71,6 @@
     "https://www.beforward.jp/toyota/coaster/cf893398/id/17752751/"
   ],
   "pending_urls": [
-    "https://www.kaidee.com/listing/83818503",
     "https://www.kaidee.com/listing/83818505",
     "https://www.kaidee.com/listing/83818507",
     "https://www.kaidee.com/listing/83818508",
@@ -91,5 +91,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T10:00:45Z"
+  "updated_at": "2026-12-31T10:01:14Z"
 }
