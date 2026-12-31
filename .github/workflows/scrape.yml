@@ -51,6 +51,7 @@ jobs:
             --size "${{ inputs.batch_size }}"
 
       - name: Upload output
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vehicle-export-${{ github.run_id }}

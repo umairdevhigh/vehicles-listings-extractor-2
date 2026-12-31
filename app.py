@@ -27,10 +27,10 @@ GITHUB_REPO = str(secret("GITHUB_REPO", "")).strip()
 GITHUB_BRANCH = str(secret("GITHUB_BRANCH", "main")).strip()
 WORKFLOW_FILE = "scrape.yml"
 
-LOGO_URL = "https://www.universalmotorsltd.com/assets/images/logo-official.png"
+APP_PASSWORD = str(secret("APP_PASSWORD", "")).strip()
 
 st.set_page_config(
-    page_title="Universal Motors · Vehicle Listing Extractor",
+    page_title="Vehicle Listing Extractor",
     page_icon="🚗",
     layout="wide",
 )
@@ -49,7 +49,7 @@ for k, v in {
 
 
 # ============================================================
-# CSS — Universal Motors branding
+# CSS
 # ============================================================
 st.markdown(
     """
@@ -161,15 +161,19 @@ div[data-testid="stTextArea"] textarea { border-radius: 10px !important; }
 st.markdown(
     f"""
 <div class="um-header">
-  <img class="um-logo" src="{LOGO_URL}" onerror="this.style.display='none'" />
   <div class="um-title">
     <h1>Vehicle Listing Extractor</h1>
-    <p>Universal Motors Ltd · Bulk vehicle data &amp; image export</p>
+    <p>Bulk vehicle data &amp; image export</p>
   </div>
 </div>
 """,
     unsafe_allow_html=True,
 )
+
+
+# Optional lock: set APP_PASSWORD in Streamlit secrets so strangers cannot start jobs.
+if APP_PASSWORD and st.text_input("Password", type="password") != APP_PASSWORD:
+    st.stop()
 
 
 # ============================================================
@@ -281,7 +285,7 @@ def extract_artifact_outputs(artifact_zip_bytes):
     result = {
         "csv_bytes": None, "csv_name": None,
         "images_zip_bytes": None, "images_zip_name": None,
-        "log_text": None, "sold_text": None, "failed_text": None, "done_text": None,
+        "log_text": None, "pending_text": None, "sold_text": None, "failed_text": None, "done_text": None,
     }
     try:
         with zipfile.ZipFile(io.BytesIO(artifact_zip_bytes)) as zf:
@@ -299,6 +303,8 @@ def extract_artifact_outputs(artifact_zip_bytes):
                         result["log_text"] = zf.read(name).decode("utf-8", errors="replace")
                     except Exception:
                         pass
+                elif low.endswith("pending_urls.txt"):
+                    result["pending_text"] = zf.read(name).decode("utf-8", errors="replace")
                 elif low.endswith("sold_urls.txt"):
                     result["sold_text"] = zf.read(name).decode("utf-8", errors="replace")
                 elif low.endswith("failed_urls.txt"):
@@ -562,7 +568,7 @@ if st.session_state.get("job_submitted"):
                     art_name = art["name"]
                     cache_key = f"artifact_{art_id}"
                     if cache_key not in st.session_state["artifact_cache"]:
-                        if refresh_now or conclusion == "success":
+                        if conclusion:
                             with st.spinner("Downloading artifact..."):
                                 try:
                                     raw_zip = download_artifact_zip(art_id)
@@ -585,8 +591,9 @@ if st.session_state.get("job_submitted"):
                 done_n = count_lines(extracted.get("done_text"))
                 sold_n = count_lines(extracted.get("sold_text"))
                 failed_n = count_lines(extracted.get("failed_text"))
-                pending_n = 0
-                pct = 100
+                pending_n = count_lines(extracted.get("pending_text"))
+                finished = done_n + sold_n + failed_n
+                pct = 100 if not pending_n else int(100 * finished / max(1, finished + pending_n))
             else:
                 progress = get_progress(job_id)
                 if progress:
@@ -661,6 +668,10 @@ if st.session_state.get("job_submitted"):
                             mime="text/plain",
                             use_container_width=True,
                         )
+
+                if count_lines(extracted.get("pending_text")):
+                    st.warning("Time limit reached. Run the remaining URLs as a new job.")
+                    st.download_button("⬇️ pending_urls.txt", extracted["pending_text"], "pending_urls.txt")
 
                 if extracted.get("csv_bytes"):
                     try:

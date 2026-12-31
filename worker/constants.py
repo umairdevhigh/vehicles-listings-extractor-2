@@ -52,10 +52,12 @@ MACHINERY_KEYWORDS = [
     "loader", "backhoe", "harvester", "compressor", "generator",
     "jcb", "komatsu", "kubota", "iseki", "sakai", "bobcat",
     "roller", "compactor", "paver", "asphalt", "tandem roller",
+    "bomag", "dynapac", "heavy equipment", "bulldozer", "wheel loader",
 ]
 
 BUS_KEYWORDS = [
     "bus", "coaster", "coach", "minibus", "microbus", "commuter",
+    "liesse", "rosa", "civilian",
 ]
 
 PICKUP_KEYWORDS = [

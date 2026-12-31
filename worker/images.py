@@ -1,4 +1,5 @@
 import os
+from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 
 from PIL import Image, ImageDraw, ImageFont
@@ -97,23 +98,21 @@ def process_vehicle_images(image_urls, code, config, output_dir):
     image_dir = os.path.join(output_dir, "images")
     os.makedirs(image_dir, exist_ok=True)
 
-    saved_urls = []
-    saved_files = []
-
-    for url in image_urls[:max_images]:
+    def load(url):
         try:
-            raw = fetch_bytes(url, config)
+            return url, process_image(fetch_bytes(url, config), config)
+        except Exception:
+            return url, None  # a failed image stays out of both columns and the ZIP
+
+    saved_urls, saved_files = [], []
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for url, processed in pool.map(load, image_urls[:max_images]):  # keeps page order
+            if processed is None:
+                continue
             file_name = image_filename(code, len(saved_files) + 1)
-            processed = process_image(raw, config)
-
-            path = os.path.join(image_dir, file_name)
-            with open(path, "wb") as file:
+            with open(os.path.join(image_dir, file_name), "wb") as file:
                 file.write(processed)
-
             saved_urls.append(url)
             saved_files.append(file_name)
-        except Exception:
-            # Fail hui image dono columns se out + ZIP me bhi nahi
-            continue
 
     return saved_urls, saved_files

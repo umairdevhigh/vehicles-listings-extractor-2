@@ -29,6 +29,7 @@ from .utils import (
     absolute_url,
 )
 from .ai import generate_ai_content
+from .clean import strip_contacts
 
 PRODUCT_TYPES = {"Product", "Car", "Vehicle", "Automobile", "MotorVehicle"}
 JAFTIM_BAD_IMAGES = ("_thumb", "recapatach", "qualitycontrol", "fastshipping")
@@ -164,7 +165,7 @@ def _pretty_brand(value):
 
 
 def _pretty_model(value):
-    slug = clean_text(value).lower().replace("_", "-")
+    slug = re.sub(r"[\s_]+", "-", clean_text(value).lower())
     mapping = {
         "c-hr": "C-HR", "4runner": "4Runner", "santa-fe": "Santa Fe",
         "step-wgn": "Step WGN", "vellfire": "Vellfire", "c-class": "C-Class",
@@ -182,7 +183,9 @@ def _pretty_model(value):
         return mapping[slug]
     if re.search(r"\d", slug):
         return clean_text(value).upper()
-    return clean_text(value).title()
+    words = clean_text(value).replace("_", " ")
+    words = re.sub(r"(?<=[A-Za-z]{3})-(?=[A-Za-z]{2})", " ", words).title()
+    return re.sub(r"\b(Ii|Iii|Iv)\b", lambda m: m.group(1).upper(), words)
 
 
 def _map_steering(val):
@@ -1132,8 +1135,8 @@ def parse_japan_partner(soup, url):
         hours = _extract_operating_hours(mv, is_machinery=True)
         if hours:
             specs["operating_hours"] = hours
-            if "mileage_km" not in specs:
-                specs["mileage_km"] = hours
+            if "km" not in mv.lower():
+                specs.pop("mileage_km", None)
     if low.get("vehicle type"):
         vt = clean_text(low["vehicle type"])
         specs["body_type"] = vt.title() if vt.islower() else vt
@@ -1622,33 +1625,14 @@ def parse_jaftim(soup, url):
         ch_m = re.search(r"Chassis\s*No\.?\s*([A-Z0-9\-]{6,})", text_all)
         if ch_m:
             specs["chassis_number"] = ch_m.group(1)
-    if row.get("fob_price") in (None, NOT_AVAILABLE):
-        product = find_vehicle_jsonld(soup)
-        jf = jsonld_fields(product)
-        if jf.get("fob_price"):
-            row["fob_price"] = jf["fob_price"]
-            row["currency"] = jf.get("currency") or "USD"
-    if row.get("fob_price") in (None, NOT_AVAILABLE):
-        for pat in [r"\bUSD\s*([\d,]+(?:\.\d+)?)", r"US\$\s*([\d,]+(?:\.\d+)?)", r"\$\s*([\d,]{4,}(?:\.\d+)?)"]:
-            m = re.search(pat, text_all, re.I)
-            if m:
-                val = clean_number(m.group(1))
-                if _is_reasonable_price(val):
-                    row["fob_price"] = val
-                    row["currency"] = "USD"
-                    break
-    if row.get("fob_price") in (None, NOT_AVAILABLE):
-        for sel in ["div.price", "span.price", "div[class*='price']",
-                    "div[class*='amount']", ".vehicle-price"]:
-            el = soup.select_one(sel)
-            if el:
-                t = clean_text(el.get_text(" ", strip=True))
-                if t:
-                    val, cur = _extract_price_from_text(t, "USD")
-                    if _is_reasonable_price(val):
-                        row["fob_price"] = val
-                        row["currency"] = cur
-                        break
+    price_block = soup.select_one("div.regular-price")
+    block_text = clean_text(price_block.get_text(" ", strip=True)) if price_block else ""
+    pm = re.search(r"Car\s*Price\s*(?:USD|US\$)\s*([\d,]+)", block_text or text_all, re.I)
+    if pm and _is_reasonable_price(clean_number(pm.group(1))):
+        row["fob_price"], row["currency"] = clean_number(pm.group(1)), "USD"
+    # drop the dealer's internal codes from the title: "(29 seater | jft100)" -> "(29 seater)"
+    title = re.sub(r"\s*\|\s*jft[a-z]*\d+", "", row.get("title") or "", flags=re.I)
+    row["title"] = re.sub(r"\s*\(\s*jft[a-z]*\d+\s*\)", "", title, flags=re.I).strip()
     features = []
     seen = set()
 
@@ -2165,9 +2149,28 @@ def apply_ai_if_enabled(row, config):
 # ============================================================
 # MASTER BUILDER
 # ============================================================
+UNAVAILABLE_MARKERS = (
+    "ประกาศนี้ไม่พร้อมใช้งานแล้ว",
+    "this listing is no longer available",
+    "this ad is no longer available",
+    "this vehicle is no longer available",
+)
+
+
+def is_unavailable(soup):
+    """Look only at headings, so a stray phrase elsewhere on the page cannot drop a live car."""
+    heads = [soup.title, soup.find("h1"), soup.find("h2")]
+    og = soup.find("meta", property="og:title")
+    text = " ".join([h.get_text(" ", strip=True) for h in heads if h] + [og.get("content", "") if og else ""])
+    return any(marker in text.lower() for marker in UNAVAILABLE_MARKERS)
+
+
 def build_vehicle_row(url, html, config):
     soup = BeautifulSoup(html, "lxml")
     netloc = urlparse(url).netloc.lower()
+
+    if is_unavailable(soup):
+        return None, []
 
     if "sbtjapan.com" in netloc:
         parsed = parse_sbt_japan(soup, url)
@@ -2206,10 +2209,7 @@ def build_vehicle_row(url, html, config):
     desc_raw = parsed.get("description") or ""
     desc_plain = BeautifulSoup(str(desc_raw), "lxml").get_text(" ", strip=True) if desc_raw and desc_raw != NOT_AVAILABLE else ""
 
-    combined_for_cat = " ".join([
-        title, desc_plain, str(specs.get("body_type", "")),
-        " ".join(str(v) for v in specs.values() if v),
-    ])
+    combined_for_cat = " ".join([title, make, model, str(specs.get("body_type", ""))])
     if re.search(r"\bpickup\b|\bpick-up\b|กระบะ", combined_for_cat, re.I):
         category_raw = "cars"
     elif specs.get("operating_hours"):
@@ -2290,5 +2290,10 @@ def build_vehicle_row(url, html, config):
         "image_files": NOT_AVAILABLE,
     })
 
+    body = row["body_type"]
+    if body.lower() in ("suv", "mpv"):
+        row["body_type"] = body.upper()
     row = apply_ai_if_enabled(row, config)
+    for column in ("title", "description", "meta_title", "meta_description"):
+        row[column] = strip_contacts(row[column])
     return row, image_urls
