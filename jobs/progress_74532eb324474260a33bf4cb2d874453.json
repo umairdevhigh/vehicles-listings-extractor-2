@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 45,
-  "done": 40,
+  "processed": 46,
+  "done": 41,
   "sold": 3,
   "failed": 2,
-  "pending": 31,
+  "pending": 30,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -46,7 +46,8 @@
     "https://www.sbtjapan.com/used-cars/toyota/dyna/AZ4625",
     "https://www.sbtjapan.com/used-cars/hino/dutro/AZ4268",
     "https://www.sbtjapan.com/used-cars/hino/dutro/AZ4269",
-    "https://www.beforward.jp/toyota/camroad/ce741656/id/16627695/"
+    "https://www.beforward.jp/toyota/camroad/ce741656/id/16627695/",
+    "https://www.beforward.jp/toyota/harrier-hybrid/cf960715/id/17816673/"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -58,7 +59,6 @@
     "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/"
   ],
   "pending_urls": [
-    "https://www.beforward.jp/toyota/harrier-hybrid/cf960715/id/17816673/",
     "https://www.beforward.jp/toyota/auris/cf893594/id/17754639/",
     "https://www.beforward.jp/nissan/leaf/cf903669/id/17762493/",
     "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/",
@@ -91,5 +91,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T09:54:14Z"
+  "updated_at": "2026-12-31T09:54:41Z"
 }
