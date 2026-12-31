@@ -1,18 +1,19 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 0,
-  "done": 0,
+  "processed": 3,
+  "done": 3,
   "sold": 0,
   "failed": 0,
-  "pending": 63,
-  "done_urls": [],
+  "pending": 60,
+  "done_urls": [
+    "https://www.jaftim.com/used-toyota/hilux/21700",
+    "https://www.jaftim.com/used-mitsubishi/outlander/35379",
+    "https://www.jaftim.com/used-toyota/fortuner/14531"
+  ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.jaftim.com/used-toyota/hilux/21700",
-    "https://www.jaftim.com/used-mitsubishi/outlander/35379",
-    "https://www.jaftim.com/used-toyota/fortuner/14531",
     "https://www.jaftim.com/used-scania/r440/36481",
     "https://www.jaftim.com/used-land-rover/discovery-4/36517",
     "https://www.jaftim.com/used-hyundai/santa-fe/31563",
@@ -75,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:31:48Z"
+  "updated_at": "2026-12-31T13:32:11Z"
 }
