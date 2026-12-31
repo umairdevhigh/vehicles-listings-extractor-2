@@ -1,11 +1,11 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 7,
+  "processed": 8,
   "done": 0,
   "sold": 0,
-  "failed": 7,
-  "pending": 56,
+  "failed": 8,
+  "pending": 55,
   "done_urls": [],
   "sold_urls": [],
   "failed_urls": [
@@ -15,10 +15,10 @@
     "https://www.one2car.com/en/for-sale/mercedes-benz-glc300-e-4matic-amg-dynamic-bangkok-metropolitan-kanchanaphisek/19649465",
     "https://www.one2car.com/en/for-sale/haval-jolion-ultra-eastern-region-mueang-chonburi/19749548?auc=true",
     "https://www.one2car.com/en/for-sale/toyota-hilux-revo-e-plus-prerunner-smart-cab-eastern-region-mueang-chonburi/19636426?auc=true",
-    "https://www.one2car.com/en/for-sale/honda-civic-turbo-eastern-region-mueang-chonburi/19636453?auc=true"
+    "https://www.one2car.com/en/for-sale/honda-civic-turbo-eastern-region-mueang-chonburi/19636453?auc=true",
+    "https://www.one2car.com/for-sale/mitsubishi-triton-gls-plus-ltd-double-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/19521655"
   ],
   "pending_urls": [
-    "https://www.one2car.com/for-sale/mitsubishi-triton-gls-plus-ltd-double-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/19521655",
     "https://www.one2car.com/for-sale/toyota-hilux-revo-prerunner-mid-smart-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%B2%E0%B8%A0%E0%B8%B4%E0%B9%80%E0%B8%A9%E0%B8%81/19753365?auc=true",
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -76,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T12:47:05Z"
+  "updated_at": "2026-12-31T12:48:29Z"
 }
