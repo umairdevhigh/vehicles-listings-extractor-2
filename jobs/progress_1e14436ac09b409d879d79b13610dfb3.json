@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 29,
+  "processed": 30,
   "done": 26,
   "sold": 3,
-  "failed": 0,
-  "pending": 34,
+  "failed": 1,
+  "pending": 33,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -39,9 +39,10 @@
     "https://www.japan-partner.com/Auto/41744/Toyota/RACTIS/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41730/Toyota/PROBOX/car-for-sale.html"
   ],
-  "failed_urls": [],
+  "failed_urls": [
+    "https://www.beforward.jp/hyundai/santa-fe/bx281952/id/10505255/"
+  ],
   "pending_urls": [
-    "https://www.beforward.jp/hyundai/santa-fe/bx281952/id/10505255/",
     "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/",
     "https://www.sbtjapan.com/used-cars/toyota/4runner/DDZ6797",
     "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2810",
@@ -77,5 +78,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:39:56Z"
+  "updated_at": "2026-12-31T13:40:34Z"
 }
