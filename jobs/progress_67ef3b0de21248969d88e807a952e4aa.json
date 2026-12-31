@@ -1,11 +1,11 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 39,
+  "processed": 40,
   "done": 26,
   "sold": 3,
-  "failed": 10,
-  "pending": 24,
+  "failed": 11,
+  "pending": 23,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -49,10 +49,10 @@
     "https://www.one2car.com/en/for-sale/honda-civic-turbo-eastern-region-mueang-chonburi/19636453?auc=true",
     "https://www.one2car.com/for-sale/mitsubishi-triton-gls-plus-ltd-double-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%AD%E0%B8%B3%E0%B9%80%E0%B8%A0%E0%B8%AD%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%97%E0%B8%B8%E0%B8%A1%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%B5/19521655",
     "https://www.one2car.com/for-sale/toyota-hilux-revo-prerunner-mid-smart-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%B2%E0%B8%A0%E0%B8%B4%E0%B9%80%E0%B8%A9%E0%B8%81/19753365?auc=true",
-    "https://www.beforward.jp/hyundai/santa-fe/bx281952/id/10505255/"
+    "https://www.beforward.jp/hyundai/santa-fe/bx281952/id/10505255/",
+    "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/"
   ],
   "pending_urls": [
-    "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/",
     "https://www.beforward.jp/toyota/camroad/ce741656/id/16627695/",
     "https://www.beforward.jp/toyota/harrier-hybrid/cf960715/id/17816673/",
     "https://www.beforward.jp/toyota/auris/cf893594/id/17754639/",
@@ -78,5 +78,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T12:58:52Z"
+  "updated_at": "2026-12-31T12:59:27Z"
 }
