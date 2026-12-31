@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 28,
-  "done": 25,
+  "processed": 29,
+  "done": 26,
   "sold": 3,
   "failed": 0,
-  "pending": 35,
+  "pending": 34,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -31,7 +31,8 @@
     "https://www.beforward.jp/mercedes-benz/c-class/cf567642/id/17416978/",
     "https://www.beforward.jp/jcb/jcb-others/cf899013/id/17750251/",
     "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
-    "https://www.beforward.jp/volvo/volvo-others/cf899019/id/17750257/"
+    "https://www.beforward.jp/volvo/volvo-others/cf899019/id/17750257/",
+    "https://www.beforward.jp/honda/step-wgn/bu212581/id/8548975/"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -40,7 +41,6 @@
   ],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.beforward.jp/honda/step-wgn/bu212581/id/8548975/",
     "https://www.beforward.jp/hyundai/santa-fe/bx281952/id/10505255/",
     "https://www.beforward.jp/hyundai/santa-fe/bx281954/id/10505257/",
     "https://www.sbtjapan.com/used-cars/toyota/4runner/DDZ6797",
@@ -77,5 +77,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:39:31Z"
+  "updated_at": "2026-12-31T13:39:56Z"
 }
