@@ -1,11 +1,11 @@
 {
   "job_id": "1e14436ac09b409d879d79b13610dfb3",
   "total": 63,
-  "processed": 11,
-  "done": 11,
+  "processed": 12,
+  "done": 12,
   "sold": 0,
   "failed": 0,
-  "pending": 52,
+  "pending": 51,
   "done_urls": [
     "https://www.jaftim.com/used-toyota/hilux/21700",
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
@@ -17,12 +17,12 @@
     "https://www.jaftim.com/used-toyota/coaster/21022",
     "https://www.jaftim.com/used-man/tgx-26-500/35244",
     "https://en.guazi.com/products/bmw-x1-2019-15l-81600km-at-2wd-5-seats-tftkcadmbm.html",
-    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html"
+    "https://en.guazi.com/products/mitsubishi-pajero-2016-30l-green-35600km-at-4wd-7-seats-3ht8xbacr8.html",
+    "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11"
   ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://en.guazi.com/products/li-auto-l6-0-dbhdy3ybza.html?business=11",
     "https://en.guazi.com/products/formula-leopard-titanium-7-0-mv89a73ff5.html?business=11",
     "https://www.japan-partner.com/Auto/22623/Komatsu/Grader/car-for-sale.html",
     "https://www.japan-partner.com/Auto/36737/Toyota/Supra/car-for-sale.html",
@@ -76,5 +76,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T13:34:32Z"
+  "updated_at": "2026-12-31T13:35:25Z"
 }
