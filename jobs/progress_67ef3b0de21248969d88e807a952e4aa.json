@@ -1,12 +1,16 @@
 {
   "job_id": "67ef3b0de21248969d88e807a952e4aa",
   "total": 63,
-  "processed": 9,
-  "done": 0,
+  "processed": 12,
+  "done": 3,
   "sold": 0,
   "failed": 9,
-  "pending": 54,
-  "done_urls": [],
+  "pending": 51,
+  "done_urls": [
+    "https://www.jaftim.com/used-toyota/hilux/21700",
+    "https://www.jaftim.com/used-mitsubishi/outlander/35379",
+    "https://www.jaftim.com/used-toyota/fortuner/14531"
+  ],
   "sold_urls": [],
   "failed_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
@@ -20,9 +24,6 @@
     "https://www.one2car.com/for-sale/toyota-hilux-revo-prerunner-mid-smart-cab-%E0%B8%81%E0%B8%A3%E0%B8%B8%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%9E%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%93%E0%B8%91%E0%B8%A5-%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99%E0%B8%B2%E0%B8%A0%E0%B8%B4%E0%B9%80%E0%B8%A9%E0%B8%81/19753365?auc=true"
   ],
   "pending_urls": [
-    "https://www.jaftim.com/used-toyota/hilux/21700",
-    "https://www.jaftim.com/used-mitsubishi/outlander/35379",
-    "https://www.jaftim.com/used-toyota/fortuner/14531",
     "https://www.jaftim.com/used-scania/r440/36481",
     "https://www.jaftim.com/used-land-rover/discovery-4/36517",
     "https://www.jaftim.com/used-hyundai/santa-fe/31563",
@@ -76,5 +77,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T12:49:53Z"
+  "updated_at": "2026-12-31T12:50:16Z"
 }
