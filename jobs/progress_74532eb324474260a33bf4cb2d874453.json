@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 9,
-  "done": 8,
+  "processed": 10,
+  "done": 9,
   "sold": 0,
   "failed": 1,
-  "pending": 67,
+  "pending": 66,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -14,14 +14,14 @@
     "https://www.jaftim.com/used-mitsubishi/outlander/35379",
     "https://www.jaftim.com/used-toyota/fortuner/14531",
     "https://www.jaftim.com/used-scania/r440/36481",
-    "https://www.jaftim.com/used-land-rover/discovery-4/36517"
+    "https://www.jaftim.com/used-land-rover/discovery-4/36517",
+    "https://www.jaftim.com/used-hyundai/santa-fe/31563"
   ],
   "sold_urls": [],
   "failed_urls": [
     "https://www.one2car.com/en/for-sale/isuzu-d-max-s-space-cab-bangkok-metropolitan-on-nut/19636587?auc=true"
   ],
   "pending_urls": [
-    "https://www.jaftim.com/used-hyundai/santa-fe/31563",
     "https://www.jaftim.com/used-toyota/coaster/29765",
     "https://www.jaftim.com/used-toyota/coaster/21022",
     "https://www.jaftim.com/used-man/tgx-26-500/35244",
@@ -90,5 +90,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T09:40:34Z"
+  "updated_at": "2026-12-31T09:40:44Z"
 }
