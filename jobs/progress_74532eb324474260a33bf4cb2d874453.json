@@ -1,11 +1,11 @@
 {
   "job_id": "74532eb324474260a33bf4cb2d874453",
   "total": 76,
-  "processed": 28,
-  "done": 24,
+  "processed": 29,
+  "done": 25,
   "sold": 3,
   "failed": 1,
-  "pending": 48,
+  "pending": 47,
   "done_urls": [
     "https://www.one2car.com/en/for-sale/suzuki-carry-bangkok-metropolitan-nakhon-pathom/19667243",
     "https://www.one2car.com/en/for-sale/ford-ranger-xls-open-cab-hi-rider-bangkok-metropolitan-pattanakarn-rama-ix/19685549?auc=true",
@@ -30,7 +30,8 @@
     "https://www.japan-partner.com/Auto/35234/Iseki/Tractor/car-for-sale.html",
     "https://www.japan-partner.com/Auto/41226/Nissan/SKYLINE/car-for-sale.html",
     "https://www.japan-partner.com/Auto/23780/SAKAI/TS-30/car-for-sale.html",
-    "https://www.beforward.jp/toyota/vellfire/cg030412/id/17858644/"
+    "https://www.beforward.jp/toyota/vellfire/cg030412/id/17858644/",
+    "https://www.beforward.jp/mercedes-benz/c-class/cf567642/id/17416978/"
   ],
   "sold_urls": [
     "https://www.japan-partner.com/Auto/41754/Toyota/AQUA/car-for-sale.html",
@@ -41,7 +42,6 @@
     "https://www.one2car.com/en/for-sale/isuzu-d-max-s-space-cab-bangkok-metropolitan-on-nut/19636587?auc=true"
   ],
   "pending_urls": [
-    "https://www.beforward.jp/mercedes-benz/c-class/cf567642/id/17416978/",
     "https://www.beforward.jp/jcb/jcb-others/cf899013/id/17750251/",
     "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
     "https://www.beforward.jp/volvo/volvo-others/cf899019/id/17750257/",
@@ -91,5 +91,5 @@
     "https://www.kaidee.com/listing/83818585"
   ],
   "completed": false,
-  "updated_at": "2026-12-31T09:48:00Z"
+  "updated_at": "2026-12-31T09:48:28Z"
 }
