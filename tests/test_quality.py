@@ -88,7 +88,7 @@ def test_job_end_to_end(tmp_path, monkeypatch):
 
 def test_refinements():
     def row(url, **values):
-        base = dict.fromkeys(("title", "meta_title", "meta_description", "year", "model", "colour", "engine_size_cc",
+        base = dict.fromkeys(("title", "meta_title", "meta_description", "fuel", "year", "model", "colour", "engine_size_cc",
                               "mileage_km", "operating_hours"), NOT_AVAILABLE)
         base.update(source_url=url, **values)
         refine_row(base)
