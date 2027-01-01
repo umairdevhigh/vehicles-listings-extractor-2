@@ -1,21 +1,21 @@
 {
   "job_id": "86cdce87e94d49dfac3aa7931ad5220b",
   "total": 11,
-  "processed": 3,
-  "done": 3,
+  "processed": 5,
+  "done": 5,
   "sold": 0,
   "failed": 0,
-  "pending": 8,
+  "pending": 6,
   "done_urls": [
     "https://www.sbtjapan.com/used-cars/toyota/4runner/DDZ6797",
     "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2810",
-    "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2911"
+    "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2911",
+    "https://www.sbtjapan.com/used-cars/toyota/excavator/DTQ2622",
+    "https://www.beforward.jp/nissan/leaf/cf903669/id/17762493/"
   ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.sbtjapan.com/used-cars/toyota/excavator/DTQ2622",
-    "https://www.beforward.jp/nissan/leaf/cf903669/id/17762493/",
     "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/",
     "https://www.beforward.jp/bomag/bw-100adm-5/cg072232/id/17900463/",
     "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
@@ -24,5 +24,5 @@
     "https://www.kaidee.com/en/listing/83846200"
   ],
   "completed": false,
-  "updated_at": "2027-01-01T06:52:49Z"
+  "updated_at": "2027-01-01T06:53:30Z"
 }
