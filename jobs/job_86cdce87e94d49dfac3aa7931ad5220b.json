@@ -1,0 +1,31 @@
+{
+  "urls": [
+    "https://www.sbtjapan.com/used-cars/toyota/4runner/DDZ6797",
+    "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2810",
+    "https://www.sbtjapan.com/used-cars/toyota/c-hr/AZ2911",
+    "https://www.sbtjapan.com/used-cars/toyota/excavator/DTQ2622",
+    "https://www.beforward.jp/nissan/leaf/cf903669/id/17762493/",
+    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/",
+    "https://www.beforward.jp/bomag/bw-100adm-5/cg072232/id/17900463/",
+    "https://www.beforward.jp/kubota/kubota-others/cf899015/id/17750253/",
+    "https://www.kaidee.com/en/listing/83670574",
+    "https://www.kaidee.com/en/listing/83710722",
+    "https://www.kaidee.com/en/listing/83846200"
+  ],
+  "batch_start": 0,
+  "batch_size": 500,
+  "settings": {
+    "content_mode": "ai",
+    "use_playwright": true,
+    "use_curl_cffi": true,
+    "delay_min": 3.0,
+    "delay_max": 8.0,
+    "max_images": 30,
+    "resize": false,
+    "logo_path": "",
+    "watermark_text": "",
+    "watermark_image_path": "",
+    "max_links_per_category": 200,
+    "gemini_model": "gemini-2.5-flash"
+  }
+}
