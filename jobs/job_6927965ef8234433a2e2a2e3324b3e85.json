@@ -1,0 +1,33 @@
+{
+  "urls": [
+    "https://www.kaidee.com/en/listing/57523",
+    "https://www.kaidee.com/en/listing/210996",
+    "https://www.kaidee.com/en/listing/1006540",
+    "https://www.kaidee.com/en/listing/83670574",
+    "https://www.kaidee.com/en/listing/83710722",
+    "https://www.kaidee.com/en/listing/83846200",
+    "https://www.kaidee.com/en/listing/83846253",
+    "https://www.kaidee.com/en/listing/83835953",
+    "https://www.kaidee.com/en/listing/83830111",
+    "https://www.kaidee.com/en/listing/83818763",
+    "https://www.kaidee.com/en/listing/159227",
+    "https://www.kaidee.com/en/listing/83712512",
+    "https://www.kaidee.com/en/listing/83706470"
+  ],
+  "batch_start": 0,
+  "batch_size": 500,
+  "settings": {
+    "content_mode": "copy",
+    "use_playwright": true,
+    "use_curl_cffi": true,
+    "delay_min": 3.0,
+    "delay_max": 7.0,
+    "max_images": 30,
+    "resize": false,
+    "logo_path": "",
+    "watermark_text": "",
+    "watermark_image_path": "",
+    "max_links_per_category": 200,
+    "gemini_model": "gemini-2.5-flash"
+  }
+}
