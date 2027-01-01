@@ -1,5 +1,6 @@
 import json
 import logging
+from html import escape
 import os
 import re
 from urllib.parse import urlparse, urljoin
@@ -1839,7 +1840,7 @@ def _extract_kaidee_features(desc_raw):
 
 
 CONTACT_LINE = re.compile(
-    r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\b|contact us|🆔|include the .@|มี\s*@|^\W*ติดต่อ\s*:?\W*$"
+    r"สนใจโทร|line\s*id|line\s*ไอดี|ไลน์\s*ไอดี|^\W*(?:call|tel|phone)\b|contact us|🆔|include the .@|มี\s*@|^\W*ติดต่อ\s*:?\W*$"
     r"|^\W*แผนที่|สถานที่ดูรถ|สนใจดูรถ|ดูรถ\S{0,12}ได้ที่|ร้าน.*ตั้งอยู่|^\W*สอบถามเพิ่มเติม.{0,10}$",
     re.I,
 )
@@ -1881,6 +1882,61 @@ def _kaidee_description(soup):
         if lines:
             parts.append(f"<{block.name}>{'<br/>'.join(lines)}</{block.name}>")
     return "".join(parts) or None
+
+
+# from these headings on, a dealer only writes about itself
+SELLER_SECTION = re.compile(r"ออกรถที่|why buy (?:from|with)|information for foreign", re.I)
+# money, finance, warranty, gifts and dealer services: not facts about the vehicle
+SELLER_TALK = re.compile(
+    r"ผ่อน|ดาวน์|งวด|ดอกเบี้ย|เครดิต|ราคา|บาท|ไฟแนนซ์|สถาบันการเงิน|ประกัน|ฟรี(?!ล็อ)|จอง|จัดเต็ม|จัดได้|สาขา|โปรโมชั่น"
+    r"|ออกง่าย|ออกได้|อาชีพ|ผลผ่าน|รับรถ|เรามี|ให้เลือก|เงื่อนไข|ทีมงาน|ลูกค้า|เอกสาร|ออกรถ|มีรถให้|สอบถาม|บริการ|การันตี"
+    r"|\\binstal+ments?\\b|down\\s*payment|\\binterest\\b|\\bfinanc|\\bcredit\\b|\\bprice\\b|\\bbaht\\b|฿|\\bvat\\b"
+    r"|warranty|guarantee|\\bfree\\s*[!:]|^\\W*free\\b|delivery|branches|promotion|terms and conditions|drive away"
+    r"|cars (?:in stock|sold)",
+    re.I,
+)
+DETAIL_LABELS = (("year", "Year", ""), ("condition", "Condition", ""), ("mileage_km", "Mileage", " km"),
+                 ("engine_size_cc", "Engine", " cc"), ("transmission", "Transmission", ""), ("fuel", "Fuel", ""),
+                 ("drivetrain", "Drive", ""), ("body_type", "Body type", ""), ("doors", "Doors", ""),
+                 ("seats", "Seats", ""), ("colour", "Colour", ""))
+
+
+def _vehicle_lines(description):
+    """The seller's lines that are about the vehicle itself."""
+    if not description or description == NOT_AVAILABLE:
+        return []
+    html = re.sub(r"<br\s*/?>|</(?:p|li|div|h\d)>", "\n", str(description))
+    kept = []
+    for line in BeautifulSoup(html, "html.parser").get_text().split("\n"):
+        line = re.sub(r"\s+", " ", line).strip()
+        if SELLER_SECTION.search(line):
+            break
+        # "guaranteed no accident" is a statement about the car
+        line = re.sub(r"^\W*รับประกัน(?:ว่า)?(?=รถ)", "", line)
+        if line and _keep_line(line) and not SELLER_TALK.search(line) and line not in kept:
+            kept.append(line)
+    return kept
+
+
+def describe_from_details(row):
+    """Build description and meta description from the vehicle's own details."""
+    facts = []
+    for column, label, unit in DETAIL_LABELS:
+        value = str(row.get(column, NOT_AVAILABLE))
+        if value in (NOT_AVAILABLE, ""):
+            continue
+        if column == "mileage_km" and value.replace(".", "", 1).isdigit():
+            value = f"{int(float(value)):,}"
+        facts.append((label, value + unit))
+    parts = [f"<p>{escape(row['title'])}</p>"] if row["title"] != NOT_AVAILABLE else []
+    if facts:
+        parts.append("<ul>" + "".join(f"<li>{label}: {escape(value)}</li>" for label, value in facts) + "</ul>")
+    lines = _vehicle_lines(row.get("description"))
+    if lines:
+        parts.append("<p>" + "<br/>".join(escape(x) for x in lines) + "</p>")
+    row["description"] = "".join(parts) or NOT_AVAILABLE
+    summary = ", ".join(f"{label}: {value}" for label, value in facts[:6])
+    row["meta_description"] = " - ".join(x for x in (row["title"], summary) if x and x != NOT_AVAILABLE) or NOT_AVAILABLE
 
 
 def parse_kaidee(soup, url):
@@ -2252,6 +2308,9 @@ def refine_row(row):
         title = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", THAI_PLATE.sub("", title))
         row["meta_title"] = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", row["meta_title"])
         title = KAIDEE_CODE.sub("", title)
+        # finance offers and the dealer's own stock code in titles
+        title = re.sub(r"(?:ฟรีดาวน์|ออกรถ\s*[\d,]+\s*(?:บาท|\.-)?|รหัสรถ\s*\w+)", "", title)
+        row["meta_title"] = title
         row["meta_description"] = KAIDEE_CODE.sub("", row["meta_description"])
         if row["fuel"] == NOT_AVAILABLE and re.search(r"\bPHEV\b", title, re.I):
             row["fuel"] = "Plug-in Hybrid"
@@ -2457,6 +2516,8 @@ def build_vehicle_row(url, html, config):
     body = row["body_type"]
     if body.lower() in ("suv", "mpv"):
         row["body_type"] = body.upper()
+    if "kaidee.com" in netloc:
+        describe_from_details(row)
     row = apply_ai_if_enabled(row, config)
     for column in ("title", "description", "meta_title", "meta_description"):
         row[column] = strip_contacts(re.sub(r"#[^\s#<]+", "", row[column]).strip() or NOT_AVAILABLE)

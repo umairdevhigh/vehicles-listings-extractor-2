@@ -38,6 +38,20 @@ jobs:
           pip install -r requirements.txt
           playwright install chromium --with-deps
 
+      - name: Cache the translator model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: translator-m2m100-418M-v1
+
+      # if this fails the scraper still runs; run.log then says the tool's translator failed
+      - name: Install the tool's own translator
+        continue-on-error: true
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-translate.txt
+          python -c "from worker.offline_translate import _load; _load()"
+
       - name: Run scraper
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

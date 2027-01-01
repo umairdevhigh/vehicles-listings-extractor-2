@@ -1,0 +1,29 @@
+name: Translator check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - worker/offline_translate.py
+      - requirements-translate.txt
+      - .github/workflows/translator-check.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache the translator model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: translator-m2m100-418M-v1
+      - name: Install and translate samples
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-translate.txt
+          python -m worker.offline_translate

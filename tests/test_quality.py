@@ -132,12 +132,12 @@ def test_kaidee_year_contacts_and_branding():
     </head><body><div>Year</div><div>2020</div>PAGE_DESC</body></html>"""
     row, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html, {})
     assert row["year"] == "2020"
-    assert row["description"] == "<p>Good car</p>"
+    assert row["description"].endswith("<p>Good car</p>")
     block = '<div class="kd-markdown"><p>สนใจโทร: 086</p><p>▬▬▬</p><p><strong>Clean</strong> car</p><ul><li>ABS</li></ul></div>'
     full, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html.replace("PAGE_DESC", block), {})
-    assert full["description"] == "<p><strong>Clean</strong> car</p><ul><li>ABS</li></ul>"
+    assert full["description"].endswith("<p>Clean car<br/>ABS</p>") and "086" not in full["description"]
     assert row["meta_title"] == "Mazda 2 2024"
-    assert row["meta_description"] == "Mazda 2 2024"
+    assert row["meta_description"] == "Mazda 2 2024 - Year: 2020"
 
 
 def test_gemini_refusal_is_not_retried(monkeypatch, caplog):
@@ -152,7 +152,7 @@ def test_gemini_refusal_is_not_retried(monkeypatch, caplog):
 
     monkeypatch.setenv("GEMINI_API_KEY", "secret-key")
     monkeypatch.setattr(translate, "_gemini_refused", False)
-    monkeypatch.setattr(translate, "_google_failures", 3)
+    monkeypatch.setattr(translate.offline_translate, "translate", lambda texts: ["own"] * len(texts))
     monkeypatch.setattr(translate.requests, "post", lambda *a, **k: calls.append(1) or Refused())
     translate._translate(["หนึ่ง"])
     translate._translate(["สอง"])
@@ -165,6 +165,42 @@ def test_kaidee_single_paragraph_keeps_text():
     <body><div class="kd-markdown"><p>Clean car<br/>No accidents<br/>0804494466 ลี่<br/>ดูรถและทดลองขับได้ที่<br/>• แผนที่ :</p>
     <p>🆔 (include the "@")</p></div></body></html>"""
     row, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html, {})
-    assert row["description"] == "<p>Clean car<br/>No accidents</p>"
+    assert row["description"].endswith("<p>Clean car<br/>No accidents</p>")
     assert row["title"] == "MG HS PHEV 1.5 X 2022"
     assert row["fuel"] == "Plug-in Hybrid"
+
+
+def test_own_translator_takes_over_and_log_names_engine(monkeypatch, caplog):
+    def fail(texts, key):
+        raise ValueError("boom")
+
+    caplog.set_level("INFO")
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(translate, "_gemini_refused", False)
+    monkeypatch.setattr(translate, "_own_broken", False)
+    monkeypatch.setattr(translate, "_gemini_batch", fail)
+    monkeypatch.setattr(translate.offline_translate, "translate", lambda texts: ["Blue"] * len(texts))
+    rows = [{"title": "น้ำเงินเข้ม", "source_url": "u1"}]
+    translate.translate_rows(rows)
+    assert rows[0]["title"] == "Blue"
+    assert "Gemini 0 | tool's own translator 1" in caplog.text
+    assert "Translated by tool's own translator | u1" in caplog.text
+
+
+def test_own_translator_chunks_long_text():
+    from worker.offline_translate import CHUNK_CHARS, language_of, split_chunks
+    chunks = split_chunks("สวย " * 200)
+    assert len(chunks) > 1 and all(len(c) <= CHUNK_CHARS for c in chunks)
+    assert (language_of("車 きれい"), language_of("车况很好"), language_of("Toyota")) == ("ja", "zh", None)
+
+
+def test_kaidee_description_is_vehicle_details_only():
+    html = """<html><head><script type="application/ld+json">{"@type":"Car","name":"Mazda 2 1.3 2020",
+    "mileageFromOdometer":{"value":66000}}</script></head><body><div class="kd-markdown">
+    <p>รับประกันรถไม่มีชนหนัก ไม่มีน้ำท่วม<br/>ผ่อน 6022 บาท 72 งวด<br/>ฟรีดาวน์</p><p>Accident free, new tyres</p>
+    <p>ออกรถที่ CARSX</p><ul><li>มีรถมากกว่า 500 คัน</li></ul></div></body></html>"""
+    row, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html, {})
+    text = row["description"]
+    assert "รถไม่มีชนหนัก" in text and "Accident free, new tyres" in text and "Mileage: 66,000 km" in text
+    assert not any(x in text for x in ("ผ่อน", "ดาวน์", "CARSX", "500", "รับประกัน"))
+    assert row["meta_description"].startswith("Mazda 2 1.3 2020 - ")

@@ -1,0 +1,4 @@
+# the tool's own translator; installed only by the worker, not by Streamlit
+torch
+transformers>=4.44,<5
+sentencepiece
