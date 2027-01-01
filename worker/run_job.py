@@ -21,7 +21,7 @@ from .parser import (
     looks_like_vehicle_url,
 )
 from .money import convert_row_to_usd
-from .translate import translate_row
+from .translate import translate_rows
 from .utils import canonical_url, vehicle_code
 
 
@@ -164,7 +164,7 @@ def collect_category_links(soup, page_url, config):
 
 
 def finalize_row(row, image_urls, config, output_dir):
-    row = translate_row(convert_row_to_usd(row))
+    row = convert_row_to_usd(row)
     code = vehicle_code(row["source_url"])
     saved_urls, saved_files = process_vehicle_images(
         image_urls, code, config, output_dir
@@ -354,7 +354,14 @@ def main():
     all_failed = []
     all_done = []
 
-    def save_results(not_run):
+    translated = 0
+
+    def save_results(not_run, final=False):
+        nonlocal translated
+        # translate in groups of 10 vehicles so very few translation requests are needed
+        if final or len(all_rows) - translated >= 10:
+            translate_rows(all_rows[translated:])
+            translated = len(all_rows)
         write_csv(all_rows, os.path.join(output_dir, "vehicles.csv"))
         for name, items in (("sold_urls", all_sold), ("failed_urls", all_failed),
                             ("done_urls", all_done), ("pending_urls", not_run)):
@@ -402,7 +409,7 @@ def main():
             push_progress(False)
             last_push = time.time()
 
-    save_results(pending_urls)
+    save_results(pending_urls, final=True)
     push_progress(True)
     csv_path = os.path.join(output_dir, "vehicles.csv")
 

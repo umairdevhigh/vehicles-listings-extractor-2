@@ -159,6 +159,7 @@ def _pretty_brand(value):
         "scania": "Scania", "hino": "Hino", "bobcat": "Bobcat",
         "land rover": "Land Rover", "land-rover": "Land Rover",
         "li auto": "Li Auto", "li-auto": "Li Auto",
+        "mg": "MG", "byd": "BYD",
         "formula leopard": "Formula Leopard", "formula-leopard": "Formula Leopard",
     }
     return mapping.get(key, clean_text(value).title())
@@ -1007,6 +1008,8 @@ def parse_beforward(soup, url):
         remarks = clean_text(rm.group(1))
         remarks = re.sub(r"Get\s+discount.*", "", remarks, flags=re.I).strip()
     row["description"] = f"<p>{remarks}</p>" if remarks else NOT_AVAILABLE
+    if re.search(r"\bbrand\s+new\s+(?:car|vehicle)\b", remarks, re.I):
+        row["condition"] = "new"
     hours_val = _extract_operating_hours(remarks, is_machinery=True)
     if hours_val:
         specs["operating_hours"] = hours_val
@@ -1015,8 +1018,9 @@ def parse_beforward(soup, url):
     seen_img = set()
     stock_id_for_img = stock_id_raw
     if stock_id_for_img:
-        for m in re.finditer(r"https?://image-cdn\.beforward\.jp/(?:large|small)/[^\"'\s<>]+", str(soup)):
+        for m in re.finditer(r"(?:https?:)?//image-cdn\.beforward\.jp/(?:large|small)/[^\"'\s<>\\]+", str(soup).replace("\\/", "/")):
             u = m.group(0).replace("&amp;", "&")
+            u = "https:" + u if u.startswith("//") else u
             u_large = re.sub(r"/small/", "/large/", u, flags=re.I)
             if stock_id_for_img.lower() not in u_large.lower():
                 continue
@@ -2149,6 +2153,53 @@ def apply_ai_if_enabled(row, config):
 # ============================================================
 # MASTER BUILDER
 # ============================================================
+# internal stock codes Jaftim dealers put in titles, e.g. "jft100", "jatim307902", "h-alarcar31140"
+DEALER_CODE = re.compile(r"\b(?:[a-z]-)?(?:jft[a-z]*|jatim|jafnk|alarcar)[\s-]?\d+\b", re.I)
+THAI_PLATE = re.compile(r"(?<!\S)\d?[ก-ฮ]{2}-\s?\d{1,4}(?!\d)")
+
+
+def refine_row(row):
+    """Fix values that the title states more reliably than the page's spec fields."""
+    source = row["source_url"].lower()
+    title = row["title"]
+    if "kaidee.com" in source:
+        title = THAI_PLATE.sub("", title)
+    if "jaftim.com" in source:
+        title = DEALER_CODE.sub("", title)
+        title = re.sub(r"\s*\|\s*(?=\))|\(\s*\)", "", title)
+    if title != NOT_AVAILABLE:
+        row["title"] = re.sub(r"\s+(?=\))", "", re.sub(r"\s{2,}", " ", title)).strip()
+        row["meta_title"] = THAI_PLATE.sub("", row["meta_title"]).strip()
+
+    years = re.findall(r"(?<![\d-])(19[89]\d|20[0-2]\d)(?![\d-])", title)
+    if years and ("kaidee.com" in source or ("guazi.com" in source and row["year"] == NOT_AVAILABLE)):
+        row["year"] = years[-1]
+    if "guazi.com" in source:
+        row["model"] = re.sub(r"[- ]0$", "", row["model"])
+
+    cc = row["engine_size_cc"]
+    if cc != NOT_AVAILABLE and float(cc) < 50:  # "6" for a V6 is not a displacement
+        litres = re.search(r"\b(\d\.\d)\s*L\b", title, re.I)
+        row["engine_size_cc"] = str(int(float(litres.group(1)) * 1000)) if litres else NOT_AVAILABLE
+
+    if "excavator" in title.lower() and "sbtjapan.com" in source:
+        meter = row["mileage_km"]  # SBT shows an excavator's hour meter as mileage
+        if meter != NOT_AVAILABLE:
+            if float(meter) > 1:
+                row["operating_hours"] = meter
+            row["mileage_km"] = NOT_AVAILABLE
+        row["title"] = re.sub(r"\s+0000\b|(?<=\d)\s+excavator$", "", row["title"], flags=re.I).strip()
+        model = re.search(r"excavator\s+([A-Z]*\d[\w-]*)", row["title"], re.I)
+        row["model"] = model.group(1).upper() if model and model.group(1).strip("0") else NOT_AVAILABLE
+
+    if "japan-partner.com" in source:
+        if row["model"].lower() == "tractor":
+            name = re.search(r"tractor\s+([A-Z]*\d[\w-]*)", title, re.I)
+            row["model"] = name.group(1).upper() if name else NOT_AVAILABLE
+        if re.search(r"\d", row["colour"]):  # a paint code, not a colour name
+            row["colour"] = NOT_AVAILABLE
+
+
 UNAVAILABLE_MARKERS = (
     "ประกาศนี้ไม่พร้อมใช้งานแล้ว",
     "this listing is no longer available",
@@ -2290,10 +2341,11 @@ def build_vehicle_row(url, html, config):
         "image_files": NOT_AVAILABLE,
     })
 
+    refine_row(row)
     body = row["body_type"]
     if body.lower() in ("suv", "mpv"):
         row["body_type"] = body.upper()
     row = apply_ai_if_enabled(row, config)
     for column in ("title", "description", "meta_title", "meta_description"):
-        row[column] = strip_contacts(row[column])
+        row[column] = strip_contacts(re.sub(r"#[^\s#<]+", "", row[column]).strip() or NOT_AVAILABLE)
     return row, image_urls

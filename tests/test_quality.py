@@ -11,7 +11,7 @@ from worker import images, run_job, translate
 from worker.clean import strip_contacts
 from worker.constants import NOT_AVAILABLE
 from worker.money import _rates, convert_row_to_usd
-from worker.parser import _pretty_model, build_vehicle_row
+from worker.parser import _pretty_model, build_vehicle_row, refine_row
 
 
 def test_contacts_removed_but_vehicle_numbers_kept():
@@ -28,9 +28,19 @@ def test_prices_become_usd():
     assert (row["fob_price"], row["currency"]) == ("10000", "USD")
 
 
-def test_translation_keeps_html(monkeypatch):
-    monkeypatch.setattr(translate, "_google", lambda t: "\n".join("English" for _ in t.split("\n")))
-    assert translate.translate_html("<p>สีเทา</p><p>ขาย</p>") == "<p>English</p><p>English</p>"
+def test_translation_batches_and_keeps_html(monkeypatch):
+    calls = []
+
+    def fake(texts, key):
+        calls.append(len(texts))
+        return ["English"] * len(texts)
+
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(translate, "_gemini_batch", fake)
+    rows = [{"title": f"สีเทา {i}", "description": "<p>ขาย</p><p>ok</p>"} for i in range(10)]
+    translate.translate_rows(rows)
+    assert len(calls) == 1
+    assert rows[0]["title"] == "English" and rows[0]["description"] == "<p>English</p><p>ok</p>"
 
 
 def test_model_names():
@@ -74,3 +84,28 @@ def test_job_end_to_end(tmp_path, monkeypatch):
     names = zipfile.ZipFile(out / "vehicle_images.zip").namelist()
     assert sorted(names) == sorted(r["image_files"] for r in rows)
     assert not (out / "images").exists() and rows[0]["fob_price"] == NOT_AVAILABLE
+
+
+def test_refinements():
+    def row(url, **values):
+        base = dict.fromkeys(("title", "meta_title", "year", "model", "colour", "engine_size_cc",
+                              "mileage_km", "operating_hours"), NOT_AVAILABLE)
+        base.update(source_url=url, **values)
+        refine_row(base)
+        return base
+
+    r = row("https://www.kaidee.com/x", title="Mazda 2 1.3 2024 กต-6651", year="2020")
+    assert (r["title"], r["year"]) == ("Mazda 2 1.3 2024", "2024")
+    r = row("https://www.jaftim.com/x", title="Toyota Fortuner 2011 (push start | left hand drive jafnk 751)")
+    assert r["title"] == "Toyota Fortuner 2011 (push start | left hand drive)"
+    r = row("https://www.sbtjapan.com/x", title="2021 KUBOTA EXCAVATOR KX015-4 Excavator",
+            mileage_km="1472", engine_size_cc="1", model="Excavator")
+    assert (r["model"], r["operating_hours"], r["mileage_km"], r["engine_size_cc"]) == (
+        "KX015-4", "1472", NOT_AVAILABLE, NOT_AVAILABLE)
+
+
+def test_beforward_protocol_relative_images():
+    page = "<h1>2016 TOYOTA Auris</h1>" + "".join(
+        f"<a data-path='//image-cdn.beforward.jp/large/1/2/CF893594_{i}.jpg'></a>" for i in range(8))
+    _, urls = build_vehicle_row("https://www.beforward.jp/toyota/auris/cf893594/id/1/", page, {})
+    assert len(urls) == 8 and urls[0].startswith("https://")
