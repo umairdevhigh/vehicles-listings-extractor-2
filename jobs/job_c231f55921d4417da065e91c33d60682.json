@@ -1,0 +1,23 @@
+{
+  "urls": [
+    "https://www.kaidee.com/en/listing/83670574",
+    "https://www.kaidee.com/en/listing/83710722",
+    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/"
+  ],
+  "batch_start": 0,
+  "batch_size": 500,
+  "settings": {
+    "content_mode": "ai",
+    "use_playwright": true,
+    "use_curl_cffi": true,
+    "delay_min": 3.0,
+    "delay_max": 8.0,
+    "max_images": 30,
+    "resize": false,
+    "logo_path": "",
+    "watermark_text": "",
+    "watermark_image_path": "",
+    "max_links_per_category": 200,
+    "gemini_model": "gemini-2.5-flash"
+  }
+}
