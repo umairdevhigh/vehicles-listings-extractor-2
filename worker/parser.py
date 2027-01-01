@@ -1838,7 +1838,7 @@ def _extract_kaidee_features(desc_raw):
     return features
 
 
-CONTACT_LINE = re.compile(r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\s*:|contact us|แผนที่ร้าน", re.I)
+CONTACT_LINE = re.compile(r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\s*:|contact us|แผนที่ร้าน|^\W*สอบถามเพิ่มเติม\W*$", re.I)
 
 
 def _kaidee_description(soup):
@@ -1852,7 +1852,7 @@ def _kaidee_description(soup):
     parts = []
     for block in box.find_all(recursive=False):
         text = block.get_text(" ", strip=True)
-        if not re.search(r"\w", text) or CONTACT_LINE.search(text):
+        if not re.search(r"[^\W_]", text) or CONTACT_LINE.search(text):
             continue
         for tag in [block] + block.find_all(True):
             tag.attrs = {}
@@ -2275,7 +2275,7 @@ def strip_site_branding(row):
         title = re.sub(r"^BE\s*FORWARD\s*[:|-]\s*", "", title, flags=re.I)
         desc = re.sub(r"\s*with No\.?\s*1 Japanese used car exporter BE\s*FORWARD", "", desc, flags=re.I)
     elif "kaidee.com" in source:
-        title = re.sub(r"\s*\|\s*Kaidee\s*$|\s*·\s*฿[^·|]*(?:·[^|]*)?(?=\||$)", "", title)
+        title = row["title"]  # the site's own is cut short and carries the local price
         desc = re.sub(r"^\s*฿[^—]*—\s*", "", desc)
         # the site cuts this text from the raw description, contact lines included
         if CONTACT_LINE.search(desc):

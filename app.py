@@ -30,7 +30,7 @@ WORKFLOW_FILE = "scrape.yml"
 APP_PASSWORD = str(secret("APP_PASSWORD", "")).strip()
 
 st.set_page_config(
-    page_title="Vehicle Listing Extractor",
+    page_title="Universal Motors · Vehicle Listing Extractor",
     page_icon="🚗",
     layout="wide",
 )
@@ -158,12 +158,16 @@ div[data-testid="stTextArea"] textarea { border-radius: 10px !important; }
 # ============================================================
 # HEADER
 # ============================================================
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "header_logo.png"), "rb") as logo:
+    HEADER_LOGO = base64.b64encode(logo.read()).decode("ascii")
+
 st.markdown(
     f"""
 <div class="um-header">
+  <img class="um-logo" src="data:image/png;base64,{HEADER_LOGO}" alt="Universal Motors" />
   <div class="um-title">
     <h1>Vehicle Listing Extractor</h1>
-    <p>Bulk vehicle data &amp; image export</p>
+    <p>Universal Motors Ltd · Bulk vehicle data &amp; image export</p>
   </div>
 </div>
 """,
