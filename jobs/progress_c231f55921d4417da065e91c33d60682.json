@@ -1,20 +1,19 @@
 {
   "job_id": "c231f55921d4417da065e91c33d60682",
   "total": 3,
-  "processed": 2,
-  "done": 2,
+  "processed": 3,
+  "done": 3,
   "sold": 0,
   "failed": 0,
-  "pending": 1,
+  "pending": 0,
   "done_urls": [
     "https://www.kaidee.com/en/listing/83670574",
-    "https://www.kaidee.com/en/listing/83710722"
+    "https://www.kaidee.com/en/listing/83710722",
+    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/"
   ],
   "sold_urls": [],
   "failed_urls": [],
-  "pending_urls": [
-    "https://www.beforward.jp/nissan/civilian-bus/cf940705/id/17813077/"
-  ],
+  "pending_urls": [],
   "completed": false,
-  "updated_at": "2027-01-01T07:21:47Z"
+  "updated_at": "2027-01-01T07:22:14Z"
 }
