@@ -683,7 +683,8 @@ if st.session_state.get("job_submitted"):
                         foreign = df["title"].str.contains("[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]").sum()
                         if foreign:
                             st.warning(f"{foreign} rows could not be translated. Add GEMINI_API_KEY in the "
-                                       "repo's Settings → Secrets → Actions and run again.")
+                                       "repo's Settings → Secrets → Actions. If it is already there, "
+                                       "the line 'Gemini translation failed' in run.log gives Google's reason.")
                         st.markdown(f"#### 📋 CSV Preview — {len(df)} rows")
                         st.dataframe(df.head(20), use_container_width=True, height=380)
                     except Exception as exc:

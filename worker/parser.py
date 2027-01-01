@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 import re
 from urllib.parse import urlparse, urljoin
@@ -767,6 +768,26 @@ def parse_sbt_japan(soup, url):
     return row
 
 
+def _beforward_table(soup):
+    """Spec rows are "label, value, label, value"; the text-line reader loses some of them."""
+    labels = {"engine size", "fuel", "drive", "version/class", "body type"}
+    found = {}
+    for tr in soup.find_all("tr"):
+        cells = [clean_text(c.get_text(" ", strip=True)) for c in tr.find_all(["th", "td"], recursive=False)]
+        for label, value in zip(cells[::2], cells[1::2]):
+            if label.lower() in labels and value not in ("", "-", "N/A"):
+                found.setdefault(label.lower(), value)
+    return found
+
+
+def _breadcrumb_names(soup):
+    for obj in iter_jsonld_objects(soup):
+        if obj.get("@type") == "BreadcrumbList":
+            items = [i for i in obj.get("itemListElement") or [] if isinstance(i, dict)]
+            return [clean_text(i.get("name") or (i.get("item") or {}).get("name")) for i in items]
+    return []
+
+
 # ============================================================
 # SITE 2: BE FORWARD
 # ============================================================
@@ -1006,7 +1027,7 @@ def parse_beforward(soup, url):
     rm = re.search(r"Remarks\s*\n(.*?)(?=STEP\s*1|SHIPPING\s*DESTINATION|GET\s+A\s+PRICE\s+QUOTE|$)", text_all, re.S | re.I)
     if rm:
         remarks = clean_text(rm.group(1))
-        remarks = re.sub(r"Get\s+discount.*", "", remarks, flags=re.I).strip()
+        remarks = re.sub(r"Get\s+discount.*|Learn more about free quality check", "", remarks, flags=re.I).strip()
     row["description"] = f"<p>{remarks}</p>" if remarks else NOT_AVAILABLE
     if re.search(r"\bbrand\s+new\s+(?:car|vehicle)\b", remarks, re.I):
         row["condition"] = "new"
@@ -1031,6 +1052,22 @@ def parse_beforward(soup, url):
                 seen_img.add(key)
                 image_urls.append(u_large.split("?")[0])
     row["image_urls"] = image_urls[:30]
+    table = _beforward_table(soup)
+    if table.get("engine size"):
+        specs["engine_size_cc"] = normalize_cc(table["engine size"])
+    if table.get("fuel") and _map_fuel(table["fuel"]) != NOT_AVAILABLE:
+        specs["fuel"] = _map_fuel(table["fuel"])
+    drive = re.match(r"\s*([24])\s*wheel", table.get("drive", ""), re.I)
+    if drive:
+        specs["drivetrain"] = drive.group(1) + "WD"
+    crumbs = _breadcrumb_names(soup)
+    if not specs.get("body_type") and len(crumbs) > 2:
+        specs["body_type"] = table.get("body type") or crumbs[2]
+    version = table.get("version/class", "")
+    plain = re.sub(r"\b(manual|automatic|diesel|petrol|at|mt)\b", "", version, flags=re.I).strip()
+    if plain and row["title"] != NOT_AVAILABLE and version.lower() not in row["title"].lower():
+        row["title"] = f"{row['title']} {version}"
+
     row["specs"] = specs
     return row
 
@@ -1801,6 +1838,28 @@ def _extract_kaidee_features(desc_raw):
     return features
 
 
+CONTACT_LINE = re.compile(r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\s*:|contact us|แผนที่ร้าน", re.I)
+
+
+def _kaidee_description(soup):
+    """The page's own description block keeps the paragraphs that its JSON-LD flattens."""
+    box = soup.select_one("div.kd-markdown")
+    if box is None:
+        return None
+    box = BeautifulSoup(str(box), "lxml").select_one("div.kd-markdown")
+    for link in box.find_all("a"):
+        link.unwrap()
+    parts = []
+    for block in box.find_all(recursive=False):
+        text = block.get_text(" ", strip=True)
+        if not re.search(r"\w", text) or CONTACT_LINE.search(text):
+            continue
+        for tag in [block] + block.find_all(True):
+            tag.attrs = {}
+        parts.append(str(block))
+    return "".join(parts) or None
+
+
 def parse_kaidee(soup, url):
     row = {"specs": {}}
     specs = row["specs"]
@@ -1830,8 +1889,11 @@ def parse_kaidee(soup, url):
     desc_raw = jf.get("description_raw") or ""
     if desc_raw:
         desc_clean = re.sub(r"https?://\S+", "", desc_raw)
-        desc_clean = re.sub(r"\s+", " ", desc_clean).strip()
-        row["description"] = _text_to_html(desc_clean)
+        lines = [re.sub(r"\s+", " ", x).strip() for x in desc_clean.split("\n")]
+        lines = [x for x in lines if x and not CONTACT_LINE.search(x) and not re.fullmatch(r"[\W_]+", x)]
+        row["description"] = _text_to_html("\n".join(lines))
+
+    row["description"] = _kaidee_description(soup) or row.get("description")
 
     # Step 1: Description-based fallback (loose)
     if desc_raw:
@@ -2163,7 +2225,8 @@ def refine_row(row):
     source = row["source_url"].lower()
     title = row["title"]
     if "kaidee.com" in source:
-        title = THAI_PLATE.sub("", title)
+        title = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", THAI_PLATE.sub("", title))
+        row["meta_title"] = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", row["meta_title"])
     if "jaftim.com" in source:
         title = DEALER_CODE.sub("", title)
         title = re.sub(r"\s*\|\s*(?=\))|\(\s*\)", "", title)
@@ -2172,8 +2235,10 @@ def refine_row(row):
         row["meta_title"] = THAI_PLATE.sub("", row["meta_title"]).strip()
 
     years = re.findall(r"(?<![\d-])(19[89]\d|20[0-2]\d)(?![\d-])", title)
-    if years and ("kaidee.com" in source or ("guazi.com" in source and row["year"] == NOT_AVAILABLE)):
+    if years and row["year"] == NOT_AVAILABLE and ("kaidee.com" in source or "guazi.com" in source):
         row["year"] = years[-1]
+    elif years and "kaidee.com" in source and row["year"] not in years:
+        logging.warning("Year field %s differs from title year %s | %s", row["year"], years[-1], row["source_url"])
     if "guazi.com" in source:
         row["model"] = re.sub(r"[- ]0$", "", row["model"])
 
@@ -2198,6 +2263,24 @@ def refine_row(row):
             row["model"] = name.group(1).upper() if name else NOT_AVAILABLE
         if re.search(r"\d", row["colour"]):  # a paint code, not a colour name
             row["colour"] = NOT_AVAILABLE
+
+
+def strip_site_branding(row):
+    """Remove the source site's own name, slogans, stock id and local price from meta tags."""
+    source = row["source_url"].lower()
+    title, desc = row["meta_title"], row["meta_description"]
+    if "sbtjapan.com" in source:
+        title = desc = row["title"]
+    elif "beforward.jp" in source:
+        title = re.sub(r"^BE\s*FORWARD\s*[:|-]\s*", "", title, flags=re.I)
+        desc = re.sub(r"\s*with No\.?\s*1 Japanese used car exporter BE\s*FORWARD", "", desc, flags=re.I)
+    elif "kaidee.com" in source:
+        title = re.sub(r"\s*\|\s*Kaidee\s*$|\s*·\s*฿[^·|]*(?:·[^|]*)?(?=\||$)", "", title)
+        desc = re.sub(r"^\s*฿[^—]*—\s*", "", desc)
+        # the site cuts this text from the raw description, contact lines included
+        if CONTACT_LINE.search(desc):
+            desc = row["title"]
+    row["meta_title"], row["meta_description"] = title.strip(), desc.strip()
 
 
 UNAVAILABLE_MARKERS = (
@@ -2342,6 +2425,7 @@ def build_vehicle_row(url, html, config):
     })
 
     refine_row(row)
+    strip_site_branding(row)
     body = row["body_type"]
     if body.lower() in ("suv", "mpv"):
         row["body_type"] = body.upper()

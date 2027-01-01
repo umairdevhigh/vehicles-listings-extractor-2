@@ -95,7 +95,7 @@ def test_refinements():
         return base
 
     r = row("https://www.kaidee.com/x", title="Mazda 2 1.3 2024 กต-6651", year="2020")
-    assert (r["title"], r["year"]) == ("Mazda 2 1.3 2024", "2024")
+    assert (r["title"], r["year"]) == ("Mazda 2 1.3 2024", "2020")
     r = row("https://www.jaftim.com/x", title="Toyota Fortuner 2011 (push start | left hand drive jafnk 751)")
     assert r["title"] == "Toyota Fortuner 2011 (push start | left hand drive)"
     r = row("https://www.sbtjapan.com/x", title="2021 KUBOTA EXCAVATOR KX015-4 Excavator",
@@ -109,3 +109,52 @@ def test_beforward_protocol_relative_images():
         f"<a data-path='//image-cdn.beforward.jp/large/1/2/CF893594_{i}.jpg'></a>" for i in range(8))
     _, urls = build_vehicle_row("https://www.beforward.jp/toyota/auris/cf893594/id/1/", page, {})
     assert len(urls) == 8 and urls[0].startswith("https://")
+
+
+def test_beforward_spec_table_and_version():
+    html = """<html><head><meta property="og:title" content="BE FORWARD : 2003 NISSAN Civilian Bus">
+    <script type="application/ld+json">{"@type":"BreadcrumbList","itemListElement":[{"name":"HOME"},{"name":"NISSAN"},{"name":"Bus"}]}</script>
+    </head><body><h1>2003 NISSAN</h1><table>
+    <tr><th>Engine Size</th><td>4,160cc</td><th>Ext. Color</th><td>White</td></tr>
+    <tr><th>Location</th><td>YOKOHAMA</td><th>Fuel</th><td>Diesel</td></tr>
+    <tr><th>Version/Class</th><td>KIDS BUS</td><th>Seats</th><td>30</td></tr>
+    <tr><th>Drive</th><td>2wheel drive</td><th>Doors</th><td>3</td></tr></table></body></html>"""
+    row, _ = build_vehicle_row("https://www.beforward.jp/nissan/civilian-bus/cf940705/id/1/", html, {})
+    assert (row["engine_size_cc"], row["fuel"], row["drivetrain"], row["body_type"]) == ("4160", "Diesel", "2WD", "Bus")
+    assert row["title"].endswith("KIDS BUS")
+    assert "BE FORWARD" not in row["meta_title"]
+
+
+def test_kaidee_year_contacts_and_branding():
+    html = """<html><head><meta property="og:title" content="Mazda 2 2024 · ฿ 389,000 · Chon Buri | Kaidee">
+    <meta name="description" content="฿ 389,000 · Used · Chon Buri — สนใจโทร: 086-563-9914">
+    <script type="application/ld+json">{"@type":"Car","name":"Mazda 2 2024","description":"สนใจโทร: 086-563-9914\\nLINE ID:@abcd\\nGood car"}</script>
+    </head><body><div>Year</div><div>2020</div>PAGE_DESC</body></html>"""
+    row, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html, {})
+    assert row["year"] == "2020"
+    assert row["description"] == "<p>Good car</p>"
+    block = '<div class="kd-markdown"><p>สนใจโทร: 086</p><p>▬▬▬</p><p><strong>Clean</strong> car</p><ul><li>ABS</li></ul></div>'
+    full, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html.replace("PAGE_DESC", block), {})
+    assert full["description"] == "<p><strong>Clean</strong> car</p><ul><li>ABS</li></ul>"
+    assert row["meta_title"] == "Mazda 2 2024"
+    assert row["meta_description"] == "Mazda 2 2024"
+
+
+def test_gemini_refusal_is_not_retried(monkeypatch, caplog):
+    from worker import translate
+    calls = []
+
+    class Refused:
+        status_code, ok, text = 403, False, ""
+
+        def json(self):
+            return {"error": {"message": "Your project has been denied access."}}
+
+    monkeypatch.setenv("GEMINI_API_KEY", "secret-key")
+    monkeypatch.setattr(translate, "_gemini_refused", False)
+    monkeypatch.setattr(translate, "_google_failures", 3)
+    monkeypatch.setattr(translate.requests, "post", lambda *a, **k: calls.append(1) or Refused())
+    translate._translate(["หนึ่ง"])
+    translate._translate(["สอง"])
+    assert len(calls) == 1
+    assert "denied access" in caplog.text and "secret-key" not in caplog.text

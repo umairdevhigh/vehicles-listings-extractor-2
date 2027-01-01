@@ -20,6 +20,7 @@ TEXT_COLUMNS = ("title", "meta_title", "meta_description", "features", "model_co
 BATCH_CHARS = 12000
 _cache = {}
 _google_failures = 0
+_gemini_refused = False
 
 
 def needs_translation(text):
@@ -43,7 +44,12 @@ def _gemini_batch(texts, key):
         if response.status_code in (429, 503) and attempt < 2:
             time.sleep(30)  # per-minute quota
             continue
-        response.raise_for_status()
+        if not response.ok:
+            try:
+                reason = response.json()["error"]["message"]
+            except Exception:
+                reason = response.text
+            raise requests.HTTPError(f"{response.status_code}: {reason[:300]}", response=response)
         out = json.loads(response.json()["candidates"][0]["content"]["parts"][0]["text"])
         if len(out) != len(texts):
             raise ValueError("wrong number of translations")
@@ -57,10 +63,10 @@ def _google(text):
 
 def _translate(texts):
     """Fill the cache for the given strings."""
-    global _google_failures
+    global _google_failures, _gemini_refused
     todo = [t for t in dict.fromkeys(texts) if t not in _cache]
     key = os.getenv("GEMINI_API_KEY", "").strip()
-    if key:
+    if key and not _gemini_refused:
         batches, size = [[]], 0
         for text in todo:
             if batches[-1] and size + len(text) > BATCH_CHARS:
@@ -69,10 +75,14 @@ def _translate(texts):
             batches[-1].append(text)
             size += len(text)
         for batch in filter(None, batches):
+            if _gemini_refused:
+                break
             try:
                 _cache.update(zip(batch, _gemini_batch(batch, key)))
             except Exception as exc:
-                logging.warning("Gemini translation failed: %s", str(exc)[:150])
+                status = getattr(getattr(exc, "response", None), "status_code", None)
+                _gemini_refused = status in (400, 401, 403)  # the key or project; retrying cannot help
+                logging.warning("Gemini translation failed: %s", str(exc).replace(key, "***")[:350])
     for text in todo:
         if text in _cache or _google_failures >= 3:  # stop asking once Google is refusing us
             continue
