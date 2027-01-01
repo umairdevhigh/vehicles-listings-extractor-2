@@ -30,7 +30,7 @@ from .utils import (
     absolute_url,
 )
 from .ai import generate_ai_content
-from .clean import strip_contacts
+from .clean import strip_contacts, PATTERNS as CONTACT_PATTERNS
 
 PRODUCT_TYPES = {"Product", "Car", "Vehicle", "Automobile", "MotorVehicle"}
 JAFTIM_BAD_IMAGES = ("_thumb", "recapatach", "qualitycontrol", "fastshipping")
@@ -177,7 +177,7 @@ def _pretty_model(value):
         "carry": "Carry", "hilux": "Hilux", "fortuner": "Fortuner",
         "coaster": "Coaster", "pajero": "Pajero", "x1": "X1", "l6": "L6",
         "titanium-7": "Titanium 7", "skyline": "Skyline", "aqua": "Aqua",
-        "ractis": "Ractis", "probox": "Probox", "ts-30": "TS-30",
+        "ractis": "Ractis", "hs": "HS", "hs-phev": "HS PHEV", "probox": "Probox", "ts-30": "TS-30",
         "kx015-4": "KX015-4", "r440": "R440", "discovery-4": "Discovery 4",
         "tgx-26-500": "TGX 26.500", "mu-x": "MU-X",
     }
@@ -1838,7 +1838,21 @@ def _extract_kaidee_features(desc_raw):
     return features
 
 
-CONTACT_LINE = re.compile(r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\s*:|contact us|แผนที่ร้าน|^\W*สอบถามเพิ่มเติม\W*$", re.I)
+CONTACT_LINE = re.compile(
+    r"สนใจโทร|line\s*id|^\W*(?:call|tel|phone)\b|contact us|🆔|include the .@|มี\s*@|^\W*ติดต่อ\s*:?\W*$"
+    r"|^\W*แผนที่|สถานที่ดูรถ|สนใจดูรถ|ดูรถ\S{0,12}ได้ที่|ร้าน.*ตั้งอยู่|^\W*สอบถามเพิ่มเติม.{0,10}$",
+    re.I,
+)
+
+
+def _keep_line(text):
+    """False for decoration lines and for lines that only lead the buyer to the seller."""
+    if not re.search(r"[^\W_]", text) or CONTACT_LINE.search(text):
+        return False
+    rest = text
+    for pattern in CONTACT_PATTERNS:
+        rest = pattern.sub("", rest)
+    return rest == text or len(rest.strip()) > 15  # "<phone> <nickname>" leaves only the name
 
 
 def _kaidee_description(soup):
@@ -1849,14 +1863,23 @@ def _kaidee_description(soup):
     box = BeautifulSoup(str(box), "lxml").select_one("div.kd-markdown")
     for link in box.find_all("a"):
         link.unwrap()
+    for tag in box.find_all(True):
+        tag.attrs = {}
     parts = []
     for block in box.find_all(recursive=False):
-        text = block.get_text(" ", strip=True)
-        if not re.search(r"[^\W_]", text) or CONTACT_LINE.search(text):
+        if block.name in ("ul", "ol"):
+            items = [str(li) for li in block.find_all("li", recursive=False) if _keep_line(li.get_text(" "))]
+            if items:
+                parts.append(f"<{block.name}>{''.join(items)}</{block.name}>")
             continue
-        for tag in [block] + block.find_all(True):
-            tag.attrs = {}
-        parts.append(str(block))
+        # one paragraph can hold the whole text, so filter it line by line
+        lines = []
+        for piece in re.split(r"<br\s*/?>", block.decode_contents()):
+            fragment = BeautifulSoup(piece, "html.parser")
+            if _keep_line(fragment.get_text(" ")):
+                lines.append(str(fragment).strip())
+        if lines:
+            parts.append(f"<{block.name}>{'<br/>'.join(lines)}</{block.name}>")
     return "".join(parts) or None
 
 
@@ -2217,6 +2240,7 @@ def apply_ai_if_enabled(row, config):
 # ============================================================
 # internal stock codes Jaftim dealers put in titles, e.g. "jft100", "jatim307902", "h-alarcar31140"
 DEALER_CODE = re.compile(r"\b(?:[a-z]-)?(?:jft[a-z]*|jatim|jafnk|alarcar)[\s-]?\d+\b", re.I)
+KAIDEE_CODE = re.compile(r"\s*-\d[A-Z]\d{3,}[A-Z]?-?(?=\s|$)")
 THAI_PLATE = re.compile(r"(?<!\S)\d?[ก-ฮ]{2}-\s?\d{1,4}(?!\d)")
 
 
@@ -2227,6 +2251,10 @@ def refine_row(row):
     if "kaidee.com" in source:
         title = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", THAI_PLATE.sub("", title))
         row["meta_title"] = re.sub(r"ปี\s*(?=(?:19|20)\d{2})", "", row["meta_title"])
+        title = KAIDEE_CODE.sub("", title)
+        row["meta_description"] = KAIDEE_CODE.sub("", row["meta_description"])
+        if row["fuel"] == NOT_AVAILABLE and re.search(r"\bPHEV\b", title, re.I):
+            row["fuel"] = "Plug-in Hybrid"
     if "jaftim.com" in source:
         title = DEALER_CODE.sub("", title)
         title = re.sub(r"\s*\|\s*(?=\))|\(\s*\)", "", title)

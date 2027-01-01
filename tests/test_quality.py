@@ -88,7 +88,7 @@ def test_job_end_to_end(tmp_path, monkeypatch):
 
 def test_refinements():
     def row(url, **values):
-        base = dict.fromkeys(("title", "meta_title", "year", "model", "colour", "engine_size_cc",
+        base = dict.fromkeys(("title", "meta_title", "meta_description", "year", "model", "colour", "engine_size_cc",
                               "mileage_km", "operating_hours"), NOT_AVAILABLE)
         base.update(source_url=url, **values)
         refine_row(base)
@@ -158,3 +158,13 @@ def test_gemini_refusal_is_not_retried(monkeypatch, caplog):
     translate._translate(["สอง"])
     assert len(calls) == 1
     assert "denied access" in caplog.text and "secret-key" not in caplog.text
+
+
+def test_kaidee_single_paragraph_keeps_text():
+    html = """<html><head><script type="application/ld+json">{"@type":"Car","name":"MG HS PHEV 1.5 X 2022 -1S1476V-"}</script></head>
+    <body><div class="kd-markdown"><p>Clean car<br/>No accidents<br/>0804494466 ลี่<br/>ดูรถและทดลองขับได้ที่<br/>• แผนที่ :</p>
+    <p>🆔 (include the "@")</p></div></body></html>"""
+    row, _ = build_vehicle_row("https://www.kaidee.com/en/listing/1", html, {})
+    assert row["description"] == "<p>Clean car<br/>No accidents</p>"
+    assert row["title"] == "MG HS PHEV 1.5 X 2022"
+    assert row["fuel"] == "Plug-in Hybrid"
