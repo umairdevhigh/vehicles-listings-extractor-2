@@ -12,6 +12,24 @@ SCRIPTS = (("th", r"[\u0e00-\u0e7f]"), ("ja", r"[\u3040-\u30ff]"), ("ko", r"[\ua
            ("zh", r"[\u4e00-\u9fff]"), ("ru", r"[\u0400-\u04ff]"), ("ar", r"[\u0600-\u06ff]"))
 _loaded = None
 
+# Thai used-car phrases the model gets wrong; these are replaced with fixed English
+THAI_TERMS = {
+    "ไม่เคยมีชนหนัก": "never had a major accident", "ไม่เคยชนหนัก": "never had a major accident",
+    "ไม่มีชนหนัก": "no major accidents", "ไม่มีพลิกคว่ำ": "never rolled over",
+    "ไม่มีน้ำท่วม": "no flood damage", "ไม่เคยติดแก๊ส": "never converted to gas", "ไม่เคยติดแก็ส": "never converted to gas",
+    "เครื่องเกียร์ช่วงล่าง": "engine, gearbox and suspension", "เครื่องเกียร์ ช่วงล่าง": "engine, gearbox and suspension",
+    "ช่วงล่าง": "suspension", "ใช้งานได้ดี": "in good working order", "รถบ้านมือเดียว": "one-owner private car",
+    "รถบ้าน": "private car", "มือเดียว": "one owner", "เจ้าของขายเอง": "sold by the owner",
+    "ภายในสวย": "clean interior", "สภาพดี": "good condition", "รถสวย": "clean car",
+    "เกียร์ออโต้": "automatic transmission", "เกียร์อัตโนมัติ": "automatic transmission",
+    "เกียร์ธรรมดา": "manual transmission", "แอร์หลัง": "rear air conditioning", "กล้องมองหลัง": "rear-view camera",
+    "กล้องหลัง": "rear camera", "กระจกไฟฟ้า": "power windows", "กุญแจรีโมท": "remote key",
+    "เบาะหนัง": "leather seats", "ล้อแม็กซ์": "alloy wheels", "พวงมาลัยพาวเวอร์": "power steering",
+    "เลขไมล์": "mileage", "ไมล์น้อย": "low mileage", "ไมล์แท้": "genuine mileage", "สีขาว": "white colour",
+    "สีดำ": "black colour", "สีเทา": "grey colour", "สีเงิน": "silver colour", "สีแดง": "red colour",
+}
+_TERMS = re.compile("(" + "|".join(map(re.escape, sorted(THAI_TERMS, key=len, reverse=True))) + ")")
+
 
 def language_of(text):
     for code, pattern in SCRIPTS:
@@ -63,11 +81,15 @@ def translate(texts):
     plans, by_language = [], {}
     for text in texts:
         plan = []
-        for chunk in split_chunks(text):
-            language = language_of(chunk)
-            if language:
-                by_language.setdefault(language, {})[chunk] = None
-            plan.append((language, chunk))
+        for index, piece in enumerate(_TERMS.split(text)):
+            if index % 2:  # a known phrase
+                plan.append((None, THAI_TERMS[piece]))
+                continue
+            for chunk in split_chunks(piece):
+                language = language_of(chunk)
+                if language:
+                    by_language.setdefault(language, {})[chunk] = None
+                plan.append((language, chunk))
         plans.append(plan)
     for language, chunks in by_language.items():
         by_language[language] = dict(zip(chunks, _generate(list(chunks), language)))

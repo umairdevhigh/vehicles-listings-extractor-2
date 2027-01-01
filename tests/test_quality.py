@@ -204,3 +204,10 @@ def test_kaidee_description_is_vehicle_details_only():
     assert "รถไม่มีชนหนัก" in text and "Accident free, new tyres" in text and "Mileage: 66,000 km" in text
     assert not any(x in text for x in ("ผ่อน", "ดาวน์", "CARSX", "500", "รับประกัน"))
     assert row["meta_description"].startswith("Mazda 2 1.3 2020 - ")
+
+
+def test_own_translator_uses_fixed_english_for_car_phrases(monkeypatch):
+    from worker import offline_translate
+    monkeypatch.setattr(offline_translate, "_generate", lambda chunks, language: ["X"] * len(chunks))
+    assert offline_translate.translate(["ไม่มีชนหนัก ไม่มีน้ำท่วม ภายในสวย"]) == [
+        "no major accidents no flood damage clean interior"]
