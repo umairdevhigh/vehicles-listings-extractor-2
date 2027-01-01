@@ -1,16 +1,17 @@
 {
   "job_id": "6927965ef8234433a2e2a2e3324b3e85",
   "total": 13,
-  "processed": 0,
-  "done": 0,
+  "processed": 1,
+  "done": 1,
   "sold": 0,
   "failed": 0,
-  "pending": 13,
-  "done_urls": [],
+  "pending": 12,
+  "done_urls": [
+    "https://www.kaidee.com/en/listing/57523"
+  ],
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [
-    "https://www.kaidee.com/en/listing/57523",
     "https://www.kaidee.com/en/listing/210996",
     "https://www.kaidee.com/en/listing/1006540",
     "https://www.kaidee.com/en/listing/83670574",
@@ -25,5 +26,5 @@
     "https://www.kaidee.com/en/listing/83706470"
   ],
   "completed": false,
-  "updated_at": "2027-01-01T12:30:44Z"
+  "updated_at": "2027-01-01T12:31:12Z"
 }
