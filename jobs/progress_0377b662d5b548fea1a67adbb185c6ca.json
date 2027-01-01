@@ -24,6 +24,6 @@
   "sold_urls": [],
   "failed_urls": [],
   "pending_urls": [],
-  "completed": false,
-  "updated_at": "2027-01-01T07:42:44Z"
+  "completed": true,
+  "updated_at": "2027-01-01T07:42:45Z"
 }
